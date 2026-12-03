@@ -21,7 +21,7 @@ To preview the production build: `npx serve out` (or `python3 -m http.server -d 
 | `/` | Introduction, the site as a topology map, what I pay attention to, how I build |
 | `/projects/` | Overview of all projects |
 | `/projects/macrolift/` | MacroLift case study: screenshots, architecture, sync, security, nutrition, workouts, testing, deployment |
-| `/projects/psells/` | PSells case study: screenshots, architecture, AWS/Terraform, CI/CD, deployment, security, reliability, backups, data |
+| `/projects/psells/` | PSells case study: screenshots, the psells.ca website, architecture, AWS/Terraform, CI/CD, deployment, security, reliability, backups, data |
 | `/projects/evenly/` | Evenly case study: screenshots, architecture, database security, correctness, push, migrations, testing, deployment |
 | `/experience/` | Work history, education, certifications, leadership |
 | `/skills/` | Skill groups as a matrix of where each was used |
@@ -58,7 +58,7 @@ Screenshots live in `src/assets/` as WebP and are imported statically, so Next.j
 
 | Folder | Source |
 | --- | --- |
-| `src/assets/psells/` | Captured from the public demo (invented records only), at 2x and cropped to 1600px wide. Screens showing the partner's cut (Inventory table, Price drops, item Edit) are deliberately left out. |
+| `src/assets/psells/` | System screens captured from the public demo (invented records only), at 2x and 1600px wide (Items is captured at a 1000px viewport so the table fits, then scaled to 1600px). Screens showing "Partner share" are allowed because they only ever show demo data. `site-home-desktop.webp` and `site-home-phone.webp` are 2x captures of the live psells.ca; the capture script hides the header phone button, the hero rating line and its gold rule, the phone's sticky Text/Call bar and the "See all N items" count with CSS, and the images are never edited. |
 | `src/assets/evenly/` | The README screenshots from the Evenly repo (`docs/screenshots/`), made from seed data. |
 | `src/assets/macrolift/` | Captured from a local copy of MacroLift (local Supabase only) signed in as an invented sample user with invented data; the account was deleted afterwards. Never from the live app. |
 | `src/assets/certificates/` | Real certificates only, rendered from the issuers' PDFs: `microsoft-365-ab900.webp`, `google-it-automation.webp` and `lfca-specialization.webp` (Coursera certificate PDFs, each with a Coursera verification link) and `ictc-fit.webp` (a scan of the printed ICTC FIT certificate; ICTC offers no online verification). The PDFs themselves are not published. To add another, render its PDF to a ~1600px WebP here (Quick Look, `qlmanage -t -s 2400`, keeps the page orientation; flatten onto white) and add an entry to `certifications` in `profile.ts`, plus a leaf in `TopologyMap.tsx`. |

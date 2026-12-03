@@ -38,7 +38,7 @@ export default function SkillsPage() {
 
             <table className="mt-10 w-full border-collapse text-left">
               <caption className="sr-only">Skill groups, the tools in each, and where they were used</caption>
-              <thead className="hidden lg:table-header-group">
+              <thead className="hidden xl:table-header-group">
                 <tr className="border-b border-rule text-sm text-muted">
                   <th scope="col" className="pb-3 pr-6 font-normal">
                     Area and tools
@@ -63,9 +63,9 @@ export default function SkillsPage() {
                     id={skillId(g.name)}
                     data-reveal
                     style={{ "--delay": `${Math.min(row, 6) * 40}ms` } as React.CSSProperties}
-                    className="block border-b border-rule py-5 lg:table-row lg:py-0"
+                    className="block border-b border-rule py-5 xl:table-row xl:py-0"
                   >
-                    <th scope="row" className="block pr-6 text-left font-normal lg:table-cell lg:py-5 lg:align-top">
+                    <th scope="row" className="block pr-6 text-left font-normal xl:table-cell xl:py-5 xl:align-top">
                       <span className="block text-lg font-semibold tracking-tight">{g.name}</span>
                       <span className="mt-1 block text-muted">{g.items.join(", ")}</span>
                       {g.note && <span className="mt-1 block text-sm text-muted">{g.note}</span>}
@@ -75,17 +75,17 @@ export default function SkillsPage() {
                       return (
                         <td
                           key={p}
-                          className={`text-sm lg:table-cell lg:py-5 lg:text-center lg:align-top ${
-                            used ? "mr-4 mt-3 inline-flex items-center gap-2 lg:mr-0 lg:mt-0" : "hidden"
+                          className={`text-sm xl:table-cell xl:py-5 xl:text-center xl:align-top ${
+                            used ? "mr-4 mt-3 inline-flex items-center gap-2 xl:mr-0 xl:mt-0" : "hidden"
                           }`}
                         >
                           <span
                             aria-hidden="true"
-                            className={`inline-block size-3 rounded-full border-[1.5px] lg:mt-2 ${
+                            className={`inline-block size-3 rounded-full border-[1.5px] xl:mt-2 ${
                               used ? "border-accent bg-accent" : "border-rule"
                             }`}
                           />
-                          <span className={used ? "lg:sr-only" : "sr-only"}>{used ? p : `Not used at ${p}`}</span>
+                          <span className={used ? "xl:sr-only" : "sr-only"}>{used ? p : `Not used at ${p}`}</span>
                         </td>
                       );
                     })}

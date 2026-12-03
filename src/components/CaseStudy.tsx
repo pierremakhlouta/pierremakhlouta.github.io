@@ -183,7 +183,7 @@ export default function CaseStudy({ project, diagram, extras = {} }: Props) {
           shots={gallery}
           sizes={phones ? "(min-width: 1024px) 300px, 45vw" : "(min-width: 1024px) 520px, 100vw"}
           className={`grid gap-x-8 gap-y-12 ${
-            phones ? `grid-cols-2 ${gallery.length > 3 ? "lg:grid-cols-4" : "lg:grid-cols-3"}` : "lg:grid-cols-2"
+            phones ? `grid-cols-2 ${gallery.length > 3 ? "lg:grid-cols-4" : "lg:grid-cols-3"}` : "grid-cols-1 lg:grid-cols-2"
           }`}
         />
       </Section>

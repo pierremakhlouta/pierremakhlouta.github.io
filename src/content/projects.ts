@@ -3,8 +3,12 @@
 // metrics or features that are not there.
 //
 // Screenshots:
-// - PSells images were captured from the public demo, which holds invented
-//   records only. Screens that show the partner's cut are deliberately left out.
+// - PSells system images were captured from the public demo, which holds
+//   invented records only, so screens showing "Partner share" are allowed.
+// - PSells website images (psellsSite) are captures of the live psells.ca. The
+//   capture script hides the header phone button, the hero rating line and its
+//   rule, the phone's sticky Text/Call bar and the "See all N items" count with
+//   CSS; the images themselves are never edited.
 // - Evenly images are the README screenshots from its repo, made from seed data.
 // - MacroLift images were captured from a local copy of the app (local database
 //   only) signed in as an invented sample user with invented data.
@@ -24,9 +28,13 @@ import macroliftTargets from "@/assets/macrolift/targets.webp";
 import macroliftWorkoutSummary from "@/assets/macrolift/workout-summary.webp";
 import psellsAnalyticsCategories from "@/assets/psells/analytics-categories.webp";
 import psellsAnalyticsOverview from "@/assets/psells/analytics-overview.webp";
+import psellsEditItem from "@/assets/psells/edit-item.webp";
 import psellsHome from "@/assets/psells/home.webp";
+import psellsInstagramNotWebsite from "@/assets/psells/instagram-not-website.webp";
+import psellsItems from "@/assets/psells/items.webp";
 import psellsListingTemplates from "@/assets/psells/listing-templates.webp";
-import psellsPipeline from "@/assets/psells/pipeline.webp";
+import psellsSiteDesktop from "@/assets/psells/site-home-desktop.webp";
+import psellsSitePhone from "@/assets/psells/site-home-phone.webp";
 
 export type Link = { label: string; href: string; note?: string };
 
@@ -112,7 +120,7 @@ export const psells: Project = {
       src: psellsAnalyticsOverview,
       frame: "browser",
       url: `${PSELLS_DEMO_URL}/analytics`,
-      alt: "PSells analytics page showing revenue, profit, margin, units sold and units in stock, above a bar chart of revenue and profit by month.",
+      alt: "PSells analytics page showing revenue, profit, margin, units sold, units and products in stock and the balance owing, above a bar chart of revenue and profit by month.",
       caption: "Analytics, built from a warehouse that is rebuilt every hour. Demo data is invented.",
     },
   ],
@@ -132,10 +140,10 @@ export const psells: Project = {
   ],
   features: [
     "Tracks every item from arrival through research, photos, listing and sale",
-    "A pipeline page showing how many items sit at each stage and how long each has waited",
+    "An Items page that filters by stage and shows how long each item has waited and what it still needs",
     "Ready-to-copy Facebook Marketplace and Instagram listings from editable templates",
     "Flags items whose profit is too low to be worth listing",
-    "A price-drop page listing stale items by how much room there is to lower the price",
+    "A Price drops view of the Items page, listing stale items by how much room there is to lower the price, most room first",
     "Item photos with upload, download and delete",
   ],
   results: [
@@ -146,25 +154,25 @@ export const psells: Project = {
   ],
   gallery: [
     {
-      src: psellsHome,
+      src: psellsItems,
       frame: "browser",
-      url: `${PSELLS_DEMO_URL}/home`,
-      alt: "PSells home page counting items in progress, needing photos and ready to list, listings not selling, items with room for a price drop, and the balance owing.",
-      caption: "Home: what needs attention today, each count linking to its list.",
+      url: `${PSELLS_DEMO_URL}/items`,
+      alt: "PSells items page with quick filters for needs photos, ready to list, listed, price drops and on Instagram but not the website, above a table of items with category, condition, stage, price, partner share, days waiting and what each still needs.",
+      caption: "Items: every item's stage, how long it has waited and what it still needs.",
     },
     {
-      src: psellsPipeline,
+      src: psellsInstagramNotWebsite,
       frame: "browser",
-      url: `${PSELLS_DEMO_URL}/pipeline`,
-      alt: "PSells pipeline page with counts for each stage, then tables of items in progress, needing photos and ready to list, each with days waiting and what it still needs.",
-      caption: "Pipeline: items at each stage, longest-waiting first, with what each still needs.",
+      url: `${PSELLS_DEMO_URL}/items?channel=instagram-not-website`,
+      alt: "PSells items page filtered to On Instagram, not website, listing three items with a Not on website column giving the reasons: not selected, not listed and no photo.",
+      caption: "Items on Instagram that the website doesn't show yet, and why.",
     },
     {
-      src: psellsAnalyticsCategories,
+      src: psellsEditItem,
       frame: "browser",
-      url: `${PSELLS_DEMO_URL}/analytics`,
-      alt: "Horizontal bar chart of profit by category, above a table of products, units sold, revenue, profit and margin per category.",
-      caption: "Categories by profit, from SQL views over the star-schema warehouse. Charts are drawn as SVG on the server.",
+      url: `${PSELLS_DEMO_URL}/products/85/edit`,
+      alt: "PSells edit page for one item showing partner share and profit at this price, then its basics, pricing and where it's listed, including a Post on website box.",
+      caption: "Editing an item: profit at the current price, and where it's listed, including the website.",
     },
     {
       src: psellsListingTemplates,
@@ -173,8 +181,32 @@ export const psells: Project = {
       alt: "Listing template settings with editable Facebook and Instagram templates using placeholders for name, price, retail price, condition and details.",
       caption: "Listing templates that fill in each item's Facebook Marketplace and Instagram post.",
     },
+    {
+      src: psellsHome,
+      frame: "browser",
+      url: `${PSELLS_DEMO_URL}/home`,
+      alt: "PSells home page with a search box and counts of items in progress, needing photos and ready to list, listings not selling, price drops and the balance owing, above this month's sales, revenue and profit.",
+      caption: "Home: what needs attention today, each count linking to its list.",
+    },
+    {
+      src: psellsAnalyticsCategories,
+      frame: "browser",
+      url: `${PSELLS_DEMO_URL}/analytics`,
+      alt: "Horizontal bar chart of profit by category, above a table of products, units sold, revenue, profit and margin per category.",
+      caption: "Categories by profit, from SQL views over the star-schema warehouse. Charts are drawn as SVG on the server.",
+    },
   ],
   sections: [
+    {
+      id: "website",
+      heading: "The website",
+      summary: "psells.ca, the shop buyers see, is fed by the system.",
+      points: [
+        "The business moved off a spreadsheet onto PSells, and the system posts items to psells.ca. Nothing is posted by hand.",
+        "The site is a numbered catalogue with category and item pages, sale and retail prices, and real photos of every item.",
+        "Buyers reach out by text, Instagram or email.",
+      ],
+    },
     {
       id: "aws-terraform",
       heading: "AWS and Terraform",
@@ -282,6 +314,23 @@ export const psells: Project = {
     },
   ],
 };
+
+// Captures of the live psells.ca, shown in the PSells "website" section.
+export const psellsSite: Shot[] = [
+  {
+    src: psellsSiteDesktop,
+    frame: "browser",
+    url: "psells.ca",
+    alt: "The psells.ca home page: a heading reading Brand-name watches, glasses and tech for less in Toronto, pickup in North York or Etobicoke, buttons to see all items or text, and the newest items as numbered cards with photos, sale price and retail price.",
+    caption: "psells.ca on a desktop: the newest items, posted from the system.",
+  },
+  {
+    src: psellsSitePhone,
+    frame: "phone",
+    alt: "The psells.ca home page on a phone, with the same heading, pickup note and buttons above the newest items.",
+    caption: "The same page on a phone.",
+  },
+];
 
 export const evenly: Project = {
   slug: "evenly",
