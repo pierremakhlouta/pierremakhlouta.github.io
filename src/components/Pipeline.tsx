@@ -164,7 +164,7 @@ export default function Pipeline() {
           type="button"
           onClick={() => setSelected(isSelected ? null : stage.id)}
           aria-pressed={isSelected}
-          className={`flex w-full items-center gap-2.5 rounded-md border px-3 py-2 text-left text-sm transition-colors ${
+          className={`flex min-h-11 w-full items-center gap-2.5 rounded-md border px-3 py-2 text-left text-sm transition-colors ${
             isSelected
               ? "border-accent bg-surface"
               : "border-rule bg-surface/60 hover:border-muted"
@@ -183,7 +183,7 @@ export default function Pipeline() {
         <figcaption id="pipeline-caption" className="min-w-0 text-sm text-muted">
           How a change to PSells reaches production. Select a step to see what it does.
         </figcaption>
-        <button type="button" onClick={run} className="link shrink-0 text-sm">
+        <button type="button" onClick={run} className="link tap shrink-0 text-sm">
           Run again
         </button>
       </div>

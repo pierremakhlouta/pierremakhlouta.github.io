@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { Metrics, ProjectLinks } from "@/components/CaseStudy";
 import { Container, Node, PageHeader, Terminus } from "@/components/layout";
@@ -10,12 +11,17 @@ export const metadata: Metadata = {
   description: "PSells, Evenly and MacroLift: three projects, each built, tested and deployed like a production service.",
 };
 
+// Projects with no screenshots show their diagram instead.
+const diagrams: Partial<Record<Project["slug"], ReactNode>> = {};
+
 // Text always leads on the left so every project's node sits on the trace.
 function ProjectEntry({ project }: { project: Project }) {
-  const phones = project.hero.every((s) => s.frame === "phone");
+  const phones = project.hero.length > 0 && project.hero.every((s) => s.frame === "phone");
+  // A diagram needs more room than a screenshot, so it sits full width under the text.
+  const diagram = project.hero.length === 0;
   return (
     <article aria-labelledby={`${project.slug}-entry`} className="trace trace-fill py-12 md:py-20">
-      <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+      <div className={`grid items-center gap-10 ${diagram ? "" : "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16"}`}>
         <div>
           <h2 id={`${project.slug}-entry`} className="relative text-4xl font-bold tracking-[-0.035em] md:text-[3.5rem] md:leading-none">
             <Node />
@@ -31,13 +37,16 @@ function ProjectEntry({ project }: { project: Project }) {
               href={`/projects/${project.slug}/`}
               className="inline-block rounded-md bg-ink px-4 py-2.5 font-medium text-paper transition-colors hover:bg-accent"
             >
-              Read the {project.name} case study
+              {/* Phones show the short label; the project name stays in the accessible name. */}
+              Read the <span className="max-sm:sr-only">{project.name} </span>case study
             </Link>
           </p>
           <ProjectLinks project={project} className="mt-5" />
         </div>
-        <div>
-          {phones ? (
+        <div className="min-w-0">
+          {diagram ? (
+            diagrams[project.slug]
+          ) : phones ? (
             <div className="grid grid-cols-2 items-start gap-4 sm:gap-8">
               {project.hero.map((shot, i) => (
                 <Screenshot

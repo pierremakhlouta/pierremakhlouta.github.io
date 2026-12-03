@@ -22,16 +22,18 @@ export default function ContactPage() {
         </p>
         <a
           href={`mailto:${person.email}`}
-          className="mt-10 inline-block break-all text-[clamp(1.5rem,5vw,2.75rem)] font-semibold leading-tight tracking-[-0.03em] text-accent underline decoration-2 underline-offset-[0.18em] transition-[text-decoration-color] hover:decoration-[3px]"
+          className="tap mt-10 inline-block break-words text-[clamp(1.5rem,5vw,2.75rem)] font-semibold leading-tight tracking-[-0.03em] text-accent underline decoration-2 underline-offset-[0.18em] transition-[text-decoration-color] hover:decoration-[3px]"
         >
-          {person.email}
+          {/* On narrow screens the address wraps before the "@", never mid-word. */}
+          {person.email.split("@")[0]}
+          <wbr />@{person.email.split("@")[1]}
         </a>
         <dl className="mt-12 max-w-2xl divide-y divide-rule border-y border-rule">
           {links.map((l) => (
             <div key={l.label} className={row}>
               <dt className="font-semibold">{l.label}</dt>
               <dd>
-                <a href={l.href} {...external} className="link break-all">
+                <a href={l.href} {...external} className="link tap break-all">
                   {l.text}
                 </a>
               </dd>
@@ -41,7 +43,7 @@ export default function ContactPage() {
             <div className={row}>
               <dt className="font-semibold">Resume</dt>
               <dd>
-                <a href={publicPath(person.resume)} download className="link">
+                <a href={publicPath(person.resume)} download className="link tap">
                   Download (PDF)
                 </a>
               </dd>

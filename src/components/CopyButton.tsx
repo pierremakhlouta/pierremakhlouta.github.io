@@ -26,7 +26,7 @@ export default function CopyButton({ value, label }: { value: string; label: str
     <button
       type="button"
       onClick={copy}
-      className="rounded border border-rule px-2 py-0.5 text-sm text-muted hover:border-muted hover:text-ink"
+      className="tap rounded border border-rule px-2 py-0.5 text-sm text-muted hover:border-muted hover:text-ink"
     >
       <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
       <span className="sr-only"> {label}</span>

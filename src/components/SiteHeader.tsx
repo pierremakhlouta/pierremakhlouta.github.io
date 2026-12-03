@@ -147,7 +147,7 @@ export default function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-page items-center justify-between px-4 sm:px-6 lg:px-10">
         <Link
           href="/"
-          className="flex items-center gap-2.5 font-semibold tracking-tight"
+          className="tap flex items-center gap-2.5 font-semibold tracking-tight"
           aria-current={pathname === "/" ? "page" : undefined}
         >
           <span aria-hidden="true" className="relative size-3.5 rounded-full border-[1.5px] border-accent">
@@ -173,7 +173,7 @@ export default function SiteHeader() {
 
         <button
           type="button"
-          className="-mr-2 flex items-center gap-1.5 rounded p-2 text-[0.9375rem] md:hidden"
+          className="tap -mr-2 flex items-center gap-1.5 rounded p-2 text-[0.9375rem] md:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen((v) => !v)}

@@ -41,7 +41,7 @@ export function PageHeader({
             <li key={c.label} className="flex gap-2">
               {i > 0 && <span aria-hidden="true">/</span>}
               {c.href ? (
-                <Link href={c.href} className="hover:text-ink">
+                <Link href={c.href} className="tap hover:text-ink">
                   {c.label}
                 </Link>
               ) : (
@@ -154,22 +154,22 @@ export function SiteFooter() {
     <footer className="border-t border-rule">
       <Container className="flex flex-col gap-4 py-8 text-sm text-muted sm:flex-row sm:items-baseline sm:justify-between">
         <nav aria-label="Footer">
-          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+          <ul className="flex flex-wrap gap-x-6 gap-y-2 max-sm:gap-y-0">
             <li>
-              <Link href="/" className="hover:text-ink">
+              <Link href="/" className="tap hover:text-ink max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
                 Home
               </Link>
             </li>
             {links.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="hover:text-ink">
+                <Link href={l.href} className="tap hover:text-ink max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
                   {l.label}
                 </Link>
               </li>
             ))}
             {person.resume && (
               <li>
-                <a href={publicPath(person.resume)} download className="hover:text-ink">
+                <a href={publicPath(person.resume)} download className="tap hover:text-ink max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
                   Resume (PDF)
                 </a>
               </li>

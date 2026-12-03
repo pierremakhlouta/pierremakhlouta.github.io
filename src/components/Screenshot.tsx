@@ -82,7 +82,7 @@ export default function Screenshot({ shot, sizes, priority, showCaption = true, 
       onClick={onOpen}
       aria-haspopup="dialog"
       aria-label={`${shot.frame === "document" ? "View full certificate" : "Enlarge screenshot"}: ${shot.caption}`}
-      className="block w-full cursor-zoom-in"
+      className="block w-full cursor-zoom-in transition-opacity duration-150 hover:opacity-85"
     >
       {image}
     </button>

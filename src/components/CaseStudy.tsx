@@ -32,20 +32,20 @@ export function ProjectLinks({ project, className = "" }: { project: Project; cl
     <div className={className}>
       <ul className="flex flex-wrap gap-x-6 gap-y-2">
         <li>
-          <a href={project.repo.href} {...external} className="link font-medium">
+          <a href={project.repo.href} {...external} className="link tap font-medium">
             {project.repo.label}
           </a>
         </li>
         {live && (
           <li>
-            <a href={live.href} {...external} className="link font-medium">
+            <a href={live.href} {...external} className="link tap font-medium">
               {live.label}
             </a>
-            {live.note && <span className="ml-2 text-sm text-muted">{live.note}</span>}
+            {live.note && <span className="ml-2 text-base text-muted">{live.note}</span>}
           </li>
         )}
       </ul>
-      {!live && project.access && <p className="mt-2 max-w-[52ch] text-sm text-muted">{project.access}</p>}
+      {!live && project.access && <p className="mt-2 max-w-[52ch] text-base text-muted">{project.access}</p>}
     </div>
   );
 }
@@ -73,13 +73,13 @@ function DemoAccess({ project }: { project: Project }) {
           </div>
         ))}
       </dl>
-      <p className="mt-2 text-sm text-muted">{access.note}</p>
+      <p className="mt-2 text-base text-muted">{access.note}</p>
     </section>
   );
 }
 
 export default function CaseStudy({ project, diagram, extras = {} }: Props) {
-  const phones = project.hero.every((s) => s.frame === "phone");
+  const phones = project.hero.length > 0 && project.hero.every((s) => s.frame === "phone");
   const gallery = project.gallery.filter((s) => !isPending(s) || process.env.NODE_ENV !== "production");
   const live = liveLink(project);
 
@@ -90,13 +90,13 @@ export default function CaseStudy({ project, diagram, extras = {} }: Props) {
         <nav aria-label="Breadcrumb" className="trace trace-bare pt-10 text-sm text-muted md:pt-14">
           <ol className="flex flex-wrap gap-2">
             <li>
-              <Link href="/" className="hover:text-ink">
+              <Link href="/" className="tap hover:text-ink">
                 Home
               </Link>
             </li>
             <li aria-hidden="true">/</li>
             <li>
-              <Link href="/projects/" className="hover:text-ink">
+              <Link href="/projects/" className="tap hover:text-ink">
                 Projects
               </Link>
             </li>
@@ -173,20 +173,22 @@ export default function CaseStudy({ project, diagram, extras = {} }: Props) {
         </ul>
       </Section>
 
-      <Section id="screens" title="Screens" wide>
-        {project.slug === "psells" && (
-          <p className="-mt-4 mb-10 max-w-[60ch] text-muted md:-mt-6">
-            Captured from the public demo, which holds invented records only.
-          </p>
-        )}
-        <Gallery
-          shots={gallery}
-          sizes={phones ? "(min-width: 1024px) 300px, 45vw" : "(min-width: 1024px) 520px, 100vw"}
-          className={`grid gap-x-8 gap-y-12 ${
-            phones ? `grid-cols-2 ${gallery.length > 3 ? "lg:grid-cols-4" : "lg:grid-cols-3"}` : "grid-cols-1 lg:grid-cols-2"
-          }`}
-        />
-      </Section>
+      {gallery.length > 0 && (
+        <Section id="screens" title="Screens" wide>
+          {project.slug === "psells" && (
+            <p className="-mt-4 mb-10 max-w-[60ch] text-muted md:-mt-6">
+              Captured from the public demo, which holds invented records only.
+            </p>
+          )}
+          <Gallery
+            shots={gallery}
+            sizes={phones ? "(min-width: 1024px) 300px, 45vw" : "(min-width: 1024px) 520px, 100vw"}
+            className={`grid gap-x-8 gap-y-12 ${
+              phones ? `grid-cols-2 ${gallery.length > 3 ? "lg:grid-cols-4" : "lg:grid-cols-3"}` : "grid-cols-1 lg:grid-cols-2"
+            }`}
+          />
+        </Section>
+      )}
 
       <Section id="architecture" title="Architecture" wide>
         {diagram}
@@ -240,15 +242,15 @@ export default function CaseStudy({ project, diagram, extras = {} }: Props) {
 
       <Terminus>
         <p className="max-w-[38ch] text-xl leading-snug md:text-2xl">{project.closing}</p>
-        <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-lg">
+        <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-lg max-sm:gap-y-5">
           <li>
-            <a href={project.repo.href} {...external} className="link font-semibold">
+            <a href={project.repo.href} {...external} className="link tap font-semibold">
               Read the {project.name} source
             </a>
           </li>
           {live && (
             <li>
-              <a href={live.href} {...external} className="link">
+              <a href={live.href} {...external} className="link tap">
                 Try the demo
               </a>
             </li>

@@ -122,12 +122,33 @@ p {
   text-underline-offset: 0.25em;
   transition: text-underline-offset 150ms ease;
 }
-.link:hover {
-  text-underline-offset: 0.12em;
+@media (hover: hover) {
+  .link:hover {
+    text-underline-offset: 0.12em;
+  }
 }
 
 .num {
   font-variant-numeric: tabular-nums;
+}
+
+/* A tap target of at least 44x44px around a small control, without changing
+   how it looks: an invisible box centred on the element. In the components
+   layer so utilities such as `absolute` still win over `position: relative`. */
+@layer components {
+  .tap {
+    position: relative;
+  }
+  .tap::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+    border-radius: inherit;
+  }
 }
 
 /* Topology canvas: a faint dot grid behind maps. */

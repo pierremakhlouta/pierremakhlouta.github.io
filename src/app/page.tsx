@@ -68,7 +68,7 @@ export default function Home() {
               <h3 className="text-2xl font-semibold leading-tight tracking-[-0.02em] md:text-3xl">{p.statement}</h3>
               <div>
                 <p className="text-muted">{p.evidence}</p>
-                <Link href={p.href} className="link mt-2 inline-block text-sm">
+                <Link href={p.href} className="link tap mt-2 inline-block text-sm">
                   {p.linkLabel}
                 </Link>
               </div>

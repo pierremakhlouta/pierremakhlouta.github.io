@@ -1,12 +1,12 @@
 import { attention } from "@/content/profile";
 
-// Four stations on one line: horizontal on wide screens, vertical segments on
-// phones. Every station is the same node; they light up in turn as the line draws in.
+// Four stations on one line: horizontal on wide screens, two columns of
+// unconnected stations on tablets, vertical segments on phones. Every station is the same node; they light up in turn as the line draws in.
 export default function Attention() {
   return (
     <div data-reveal className="route relative">
-      <span aria-hidden="true" className="route-line absolute left-0 right-0 top-[8px] hidden h-[2px] bg-rule md:block" />
-      <ol className="relative grid gap-8 md:grid-cols-4 md:gap-10">
+      <span aria-hidden="true" className="route-line absolute left-0 right-0 top-[8px] hidden h-[2px] bg-rule lg:block" />
+      <ol className="relative grid gap-8 md:grid-cols-2 md:gap-10 lg:grid-cols-4">
         {attention.map((a, i) => (
           <li
             key={a.title}

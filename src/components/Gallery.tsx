@@ -105,7 +105,7 @@ export default function Gallery({ shots, sizes, className, showCaption = true }:
               <button
                 type="button"
                 onClick={close}
-                className="rounded-md border border-white/30 px-3 py-1.5 hover:bg-white/10"
+                className="tap rounded-md border border-white/30 px-3 py-1.5 hover:bg-white/10"
               >
                 Close
               </button>
@@ -132,7 +132,7 @@ export default function Gallery({ shots, sizes, className, showCaption = true }:
                   type="button"
                   onClick={() => step(-1)}
                   aria-label="Previous screenshot"
-                  className="shrink-0 rounded-md border border-white/30 px-3 py-1.5 text-sm hover:bg-white/10"
+                  className="tap shrink-0 rounded-md border border-white/30 px-3 py-1.5 text-sm hover:bg-white/10"
                 >
                   Previous
                 </button>
@@ -147,7 +147,7 @@ export default function Gallery({ shots, sizes, className, showCaption = true }:
                   type="button"
                   onClick={() => step(1)}
                   aria-label="Next screenshot"
-                  className="shrink-0 rounded-md border border-white/30 px-3 py-1.5 text-sm hover:bg-white/10"
+                  className="tap shrink-0 rounded-md border border-white/30 px-3 py-1.5 text-sm hover:bg-white/10"
                 >
                   Next
                 </button>

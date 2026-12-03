@@ -32,7 +32,7 @@ export function buildMapHubs(resumeHref: string | null): MapHub[] {
       href: "/projects/",
       hrefLabel: "All projects",
       angle: -150,
-      items: projects.map((p) => ({ label: p.name, href: `/projects/${p.slug}/` })),
+      items: projects.map((p) => ({ label: p.name, short: p.mapShort, href: `/projects/${p.slug}/` })),
     },
     {
       id: "education",

@@ -67,6 +67,8 @@ export type DetailSection = {
 export type Project = {
   slug: "psells" | "evenly" | "macrolift";
   name: string;
+  // One-line name for the homepage map on phones.
+  mapShort?: string;
   tagline: string;
   summary: string;
   stack: string[];

@@ -162,7 +162,7 @@ function Canvas({ hubs, layout, open, highlight, firstRender, onPreview, onSelec
             onPointerLeave={() => onPreview(null)}
             onFocus={() => onPreview(h.id)}
             onBlur={() => onPreview(null)}
-            className="map-node group absolute rounded-full outline-offset-4"
+            className="map-node tap group absolute rounded-full outline-offset-4"
             style={{ left: `${p.x}%`, top: `${p.y}%`, "--d": `${HUB_EDGE + EDGE_MS - 150}ms` } as React.CSSProperties}
           >
             <span
@@ -198,7 +198,7 @@ function Canvas({ hubs, layout, open, highlight, firstRender, onPreview, onSelec
           const p = leafPos[i];
           const rowPart = i - (leaves.length - 1) / 2;
           const label = narrow && item.short ? item.short : item.label;
-          const className = "map-node group absolute rounded-full outline-offset-4";
+          const className = "map-node tap group absolute rounded-full outline-offset-4";
           const style = { left: `${p.x}%`, top: `${p.y}%`, "--d": `${leafDelay + EDGE_MS - 150}ms` } as React.CSSProperties;
           const content = (
             <>

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import DiagramFrame from "./DiagramFrame";
 
 // Shared SVG primitives for the architecture diagrams. Colours come from the
 // CSS tokens so the diagrams follow light and dark mode.
@@ -97,13 +98,7 @@ type DiagramFigureProps = {
 export function DiagramFigure({ title, description, viewBox, minWidth, caption, idPrefix, children }: DiagramFigureProps) {
   return (
     <figure className="mx-auto max-w-[62rem] lg:py-4">
-      <p className="mb-2 text-sm text-muted md:hidden">Scroll sideways to see the whole diagram.</p>
-      <div
-        className="dot-grid overflow-x-auto rounded-lg border border-rule bg-paper p-4 md:p-8 lg:p-10"
-        tabIndex={0}
-        role="group"
-        aria-label={`${title}, scrollable`}
-      >
+      <DiagramFrame label={title}>
         <svg
           viewBox={viewBox}
           className="h-auto w-full font-sans"
@@ -115,7 +110,7 @@ export function DiagramFigure({ title, description, viewBox, minWidth, caption, 
           <desc id={`${idPrefix}-desc`}>{description}</desc>
           {children}
         </svg>
-      </div>
+      </DiagramFrame>
       <figcaption className="mt-4 max-w-[65ch] text-muted">{caption}</figcaption>
     </figure>
   );
