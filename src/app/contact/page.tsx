@@ -4,7 +4,7 @@ import { person } from "@/content/profile";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: `Contact ${person.name}, a Computer Science student at York University open to ${person.seeking} opportunities.`,
+  description: `Contact ${person.name}, a Computer Science student at York University seeking a ${person.seeking}.`,
 };
 
 export default function ContactPage() {
@@ -18,8 +18,7 @@ export default function ContactPage() {
     <>
       <PageHeader title="Contact" crumbs={[{ href: "/", label: "Home" }, { label: "Contact" }]} wide>
         <p className="max-w-[44ch] text-xl leading-snug md:text-2xl">
-          I&apos;m a Computer Science student at York University, open to {person.seeking} opportunities in computing and
-          technology. Email is the fastest way to reach me.
+          I&apos;m a Computer Science student at York University, looking for a {person.seeking}. Email is the fastest way to reach me.
         </p>
         <a
           href={`mailto:${person.email}`}

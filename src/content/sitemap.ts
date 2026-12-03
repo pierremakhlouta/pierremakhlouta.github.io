@@ -54,6 +54,7 @@ export function buildMapHubs(resumeHref: string | null): MapHub[] {
         .filter((r, i, all) => r.id && all.findIndex((x) => x.org === r.org) === i)
         .map((r) => ({
           label: projectNames.has(r.org) ? `${r.org} (founder)` : r.org,
+          short: r.mapShort,
           href: `/experience/#${r.id}`,
         })),
     },

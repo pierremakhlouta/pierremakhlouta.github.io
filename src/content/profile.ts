@@ -5,6 +5,7 @@
 import type { StaticImageData } from "next/image";
 
 import googleItAutomationCertificate from "@/assets/certificates/google-it-automation.webp";
+import googleItSupportCertificate from "@/assets/certificates/google-it-support.webp";
 import ictcFitCertificate from "@/assets/certificates/ictc-fit.webp";
 import lfcaSpecializationCertificate from "@/assets/certificates/lfca-specialization.webp";
 import microsoft365Certificate from "@/assets/certificates/microsoft-365-ab900.webp";
@@ -20,10 +21,10 @@ export const person = {
   resume: "/Pierre_Makhlouta_Resume.pdf" as string | null,
   // A real photo can be added later: import it from src/assets and set it here.
   photo: null as StaticImageData | null,
-  seeking: "Summer 2027 co-op",
+  seeking: "Summer 2027 co-op in IT, Cloud, DevOps or Systems Administration",
 };
 
-export const places = ["PSells", "Evenly", "MacroLift", "S&C Electric", "Coursework"] as const;
+export const places = ["PSells", "Evenly", "MacroLift", "PSites", "S&C Electric", "Coursework"] as const;
 export type Place = (typeof places)[number];
 
 // `where` is the same information the earlier free-text "used in" labels
@@ -85,8 +86,8 @@ export const skills: SkillGroup[] = [
   },
   {
     name: "Web and backend", short: "Web",
-    items: ["Next.js (App Router)", "React", "Tailwind CSS", "TanStack Query", "Zod", "FastAPI", "Jinja2", "Vite", "Progressive Web Apps", "Deno Edge Functions", "Vercel"],
-    where: ["PSells", "Evenly", "MacroLift"],
+    items: ["Next.js (App Router)", "React", "Tailwind CSS", "TanStack Query", "Zod", "FastAPI", "Jinja2", "Vite", "Progressive Web Apps", "Deno Edge Functions", "Vercel", "Astro", "Cloudflare", "SEO"],
+    where: ["PSells", "Evenly", "MacroLift", "PSites"],
   },
 ];
 
@@ -145,6 +146,8 @@ export const principles: { statement: string; evidence: string; href: string; li
 export type Role = {
   // Anchor on /experience/ for roles the homepage map links to.
   id?: string;
+  // One-line label for the organisation on the homepage map on phones.
+  mapShort?: string;
   title: string;
   org: string;
   place: string;
@@ -154,6 +157,22 @@ export type Role = {
 };
 
 export const experience: Role[] = [
+  {
+    id: "psites",
+    mapShort: "PSites",
+    title: "Founder and Engineer",
+    org: "PSites & Systems",
+    place: "Toronto (self-employed)",
+    start: "Nov 2026",
+    end: "Present",
+    points: [
+      "Run PSites & Systems, building websites and simple business systems for local businesses in Toronto and the GTA. The systems on offer include online booking, reminders, invoices and texting back missed calls.",
+      "Built the business's own website, psites.ca, with Astro on Cloudflare, including online booking and a contact form.",
+      "Built psells.ca, the website for my reselling business, as the first site under PSites.",
+      "Built the Syrian Students Association website at York: upcoming events with date, time and place, the club's latest Instagram posts and event photos, and a mobile layout.",
+      "Run the sales process myself, from a free phone consultation and an in-person meeting to client review, launch and listing setup.",
+    ],
+  },
   {
     id: "sc-electric",
     title: "Data Analyst, MES Support (Co-op)",
@@ -179,6 +198,9 @@ export const experience: Role[] = [
     end: "Present",
     points: [
       "Run an independent retail reselling business and build the software that runs it, treating real inventory and sales as a live system to build, test and improve.",
+      "Moved the business off a spreadsheet onto the PSells system I built.",
+      "Connected the system to psells.ca, a customer-facing website that updates itself: items go from the system to the site with no manual posting.",
+      "Rated 4.8 out of 5 by 60+ buyers on Facebook Marketplace.",
     ],
   },
   {
@@ -215,7 +237,13 @@ export const leadership: { title: string; org: string; dates: string; note: stri
     title: "Sponsorship Director",
     org: "Syrian Students Association, York University",
     dates: "Sep 2026 – Present",
-    note: "Find and secure sponsors for the association's events and activities.",
+    note: "Find and secure sponsors for the association's events and activities. Designed and built the association's website.",
+  },
+  {
+    title: "Technical Lead, Machine Learning",
+    org: "AWS Cloud Club, York University",
+    dates: "2026–2027 term",
+    note: "Selected for the club's 2026–2027 executive team.",
   },
   {
     title: "Volunteer Tutor",
@@ -278,6 +306,21 @@ export type Credential = {
 };
 
 export const certifications: Credential[] = [
+  {
+    id: "cert-it-support",
+    category: "systems",
+    name: "Google IT Support Professional Certificate",
+    issuer: "Google",
+    date: "Dec 2026",
+    kind: "Professional Certificate",
+    summary: "Six courses covering technical support fundamentals, computer networking, operating systems, system administration and IT infrastructure services, IT security, and job search, to prepare for entry-level IT support roles.",
+    // From the certificate PDF issued through Coursera (Dec 3, 2026).
+    verify: { href: "https://coursera.org/verify/professional-cert/TJUJDN7PY3T1", label: "Verify on Coursera" },
+    image: {
+      src: googleItSupportCertificate,
+      alt: "Certificate stating that Pierre Makhlouta completed the online Professional Certificate Google IT Support, six courses from Google, on Dec 3, 2026, issued through Coursera.",
+    },
+  },
   {
     id: "cert-microsoft-365",
     category: "cloud",

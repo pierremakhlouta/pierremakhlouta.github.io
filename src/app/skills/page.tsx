@@ -12,6 +12,7 @@ const placeLinks: Partial<Record<Place, string>> = {
   PSells: "/projects/psells/",
   Evenly: "/projects/evenly/",
   MacroLift: "/projects/macrolift/",
+  PSites: "/experience/#psites",
   "S&C Electric": "/experience/#work",
   Coursework: "/experience/#certifications",
 };
@@ -37,13 +38,13 @@ export default function SkillsPage() {
 
             <table className="mt-10 w-full border-collapse text-left">
               <caption className="sr-only">Skill groups, the tools in each, and where they were used</caption>
-              <thead className="hidden md:table-header-group">
+              <thead className="hidden lg:table-header-group">
                 <tr className="border-b border-rule text-sm text-muted">
                   <th scope="col" className="pb-3 pr-6 font-normal">
                     Area and tools
                   </th>
                   {places.map((p) => (
-                    <th key={p} scope="col" className="w-28 pb-3 text-center font-normal">
+                    <th key={p} scope="col" className="w-24 pb-3 text-center font-normal">
                       {placeLinks[p] ? (
                         <Link href={placeLinks[p]} className="hover:text-ink">
                           {p}
@@ -62,9 +63,9 @@ export default function SkillsPage() {
                     id={skillId(g.name)}
                     data-reveal
                     style={{ "--delay": `${Math.min(row, 6) * 40}ms` } as React.CSSProperties}
-                    className="block border-b border-rule py-5 md:table-row md:py-0"
+                    className="block border-b border-rule py-5 lg:table-row lg:py-0"
                   >
-                    <th scope="row" className="block pr-6 text-left font-normal md:table-cell md:py-5 md:align-top">
+                    <th scope="row" className="block pr-6 text-left font-normal lg:table-cell lg:py-5 lg:align-top">
                       <span className="block text-lg font-semibold tracking-tight">{g.name}</span>
                       <span className="mt-1 block text-muted">{g.items.join(", ")}</span>
                       {g.note && <span className="mt-1 block text-sm text-muted">{g.note}</span>}
@@ -74,17 +75,17 @@ export default function SkillsPage() {
                       return (
                         <td
                           key={p}
-                          className={`text-sm md:table-cell md:py-5 md:text-center md:align-top ${
-                            used ? "mr-4 mt-3 inline-flex items-center gap-2 md:mr-0 md:mt-0" : "hidden"
+                          className={`text-sm lg:table-cell lg:py-5 lg:text-center lg:align-top ${
+                            used ? "mr-4 mt-3 inline-flex items-center gap-2 lg:mr-0 lg:mt-0" : "hidden"
                           }`}
                         >
                           <span
                             aria-hidden="true"
-                            className={`inline-block size-3 rounded-full border-[1.5px] md:mt-2 ${
+                            className={`inline-block size-3 rounded-full border-[1.5px] lg:mt-2 ${
                               used ? "border-accent bg-accent" : "border-rule"
                             }`}
                           />
-                          <span className={used ? "md:sr-only" : "sr-only"}>{used ? p : `Not used at ${p}`}</span>
+                          <span className={used ? "lg:sr-only" : "sr-only"}>{used ? p : `Not used at ${p}`}</span>
                         </td>
                       );
                     })}

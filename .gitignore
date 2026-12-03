@@ -42,3 +42,6 @@ next-env.d.ts
 
 # private source profile (contains personal contact details)
 master_profile.md
+
+# local drop folder for new source files (resume, certificate PDFs); never published
+_incoming/
